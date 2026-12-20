@@ -551,7 +551,7 @@ def build_stats(data):
 # hist3d.svg  (3D isometric contribution histogram)
 # ==========================================================================
 def build_hist3d(data):
-    W, H = 1000, 400
+    W, H = 1000, 410
     palette = {
         0: ("#161B22", "#0E1217", "#11151B"),
         1: ("#0E4429", "#092B1A", "#0B3620"),
@@ -559,7 +559,7 @@ def build_hist3d(data):
         3: ("#26A641", "#186B2A", "#1F8835"),
         4: ("#39D353", "#238A35", "#2EB044"),
     }
-    heights = {0: 4, 1: 12, 2: 24, 3: 38, 4: 54}
+    heights = {0: 3, 1: 10, 2: 20, 3: 32, 4: 46}
     weeks, days = 53, 7
     random.seed(42)
     grid = [[0 for _ in range(days)] for _ in range(weeks)]
@@ -604,41 +604,65 @@ def build_hist3d(data):
     set_col(51, [0, 0, 0, 0, 0, 0, 2])
     set_col(52, [4, 0, 0, 0, 0, 0, 0])
 
-    tile_w, tile_h = 14, 7
-    origin_x, origin_y = 140, 245
+    # Wide landscape isometric projection: w runs across X, d adds diagonal depth
+    step_x = 13.8
+    skew_x = 5.4
+    step_y = 7.6
+    origin_x = 84.0
+    origin_y = 166.0
 
     def iso(w, d, z=0):
-        x = origin_x + (w - d) * (tile_w * 0.92)
-        y = origin_y + (w + d) * (tile_h * 0.92) - z
+        x = origin_x + w * step_x + d * skew_x
+        y = origin_y + d * step_y - z
         return round(x, 1), round(y, 1)
 
     def pts(p_list):
         return " ".join(f"{x},{y}" for x, y in p_list)
 
     bars = []
+    # Back-to-front by day row (d=0 is furthest back, d=6 is frontmost)
     for d in range(days):
         for w in range(weeks):
             lvl = grid[w][d]
             h = heights[lvl]
             top_c, left_c, right_c = palette[lvl]
-            b_top = iso(w, d, h)
-            b_right = iso(w + 0.86, d, h)
-            b_bottom = iso(w + 0.86, d + 0.86, h)
-            b_left = iso(w, d + 0.86, h)
-            r_bottom = iso(w + 0.86, d + 0.86, 0)
-            r_right = iso(w + 0.86, d, 0)
-            l_left = iso(w, d + 0.86, 0)
+
+            # Footprint spans 0.84 of a cell to leave crisp gaps
+            t0 = iso(w, d, h)
+            t1 = iso(w + 0.84, d, h)
+            t2 = iso(w + 0.84, d + 0.84, h)
+            t3 = iso(w, d + 0.84, h)
+
+            b1 = iso(w + 0.84, d + 0.84, 0)
+            b2 = iso(w, d + 0.84, 0)
+            b0 = iso(w + 0.84, d, 0)
+
             bars.append(
                 f'<g>'
-                f'<polygon points="{pts([b_left, b_bottom, r_bottom, l_left])}" fill="{left_c}" />'
-                f'<polygon points="{pts([b_bottom, b_right, r_right, r_bottom])}" fill="{right_c}" />'
-                f'<polygon points="{pts([b_top, b_right, b_bottom, b_left])}" fill="{top_c}" />'
+                f'<polygon points="{pts([t3, t2, b1, b2])}" fill="{left_c}"/>'
+                f'<polygon points="{pts([t2, t1, b0, b1])}" fill="{right_c}"/>'
+                f'<polygon points="{pts([t0, t1, t2, t3])}" fill="{top_c}"/>'
                 f'</g>'
             )
 
+    months = [
+        (0, "Dec"), (4, "Jan"), (8, "Feb"), (13, "Mar"), (17, "Apr"), (22, "May"),
+        (26, "Jun"), (30, "Jul"), (35, "Aug"), (39, "Sep"), (44, "Oct"), (48, "Nov"), (52, "Dec"),
+    ]
+    month_labels = []
+    for w_idx, label in months:
+        mx, my = iso(w_idx, days + 0.35, 0)
+        month_labels.append(text(mx, my + 16, label, 11, MUTED, family=MONO))
+
     cy = data.get("contributions_year")
-    count_label = f"{cy:,} contributions in the last year" if cy else "579 contributions in the last year"
-    legend_colors = [("#161B22", BORDER), ("#0E4429", "none"), ("#006D32", "none"), ("#26A641", "none"), ("#39D353", "none")]
+    count_label = f"{cy:,} contributions in the last year" if cy else "580 contributions in the last year"
+    legend_colors = [
+        ("#161B22", BORDER),
+        ("#0E4429", "none"),
+        ("#006D32", "none"),
+        ("#26A641", "none"),
+        ("#39D353", "none"),
+    ]
     legend = [text(0, 12, "Less", 12, MUTED)]
     for i, (fill, stroke) in enumerate(legend_colors):
         stroke_attr = f' stroke="{stroke}"' if stroke != "none" else ""
@@ -652,11 +676,11 @@ def build_hist3d(data):
 <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="url(#hist_bg)" stroke="{BORDER}"/>
 {text(36, 46, count_label, 22, TEXT, 700)}
 {text(36, 70, "3D Isometric Activity Histogram · Dec 2025 – Dec 2026", 13, MUTED, family=MONO)}
-<g transform="translate(26, -24) scale(0.98)">{"".join(bars)}</g>
-<g transform="translate(780, 355)">{"".join(legend)}</g>
+<g>{"".join(bars)}</g>
+<g>{"".join(month_labels)}</g>
+<g transform="translate(810, 374)">{"".join(legend)}</g>
 """
     return svg_wrap(W, H, "3D contribution histogram", inner)
-
 
 # ==========================================================================
 # README block injection

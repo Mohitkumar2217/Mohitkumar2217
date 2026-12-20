@@ -48,6 +48,10 @@
 </p>
 
 <p align="center">
+  <img src="./assets/hist3d.svg" alt="3D GitHub contributions histogram" width="100%"/>
+</p>
+
+<p align="center">
   <img src="https://streak-stats.demolab.com?user=Mohitkumar2217&theme=github-dark-blue&hide_border=true&background=0D1117&stroke=30363D" alt="GitHub streak"/>
 </p>
 

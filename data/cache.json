@@ -1,45 +1,73 @@
 {
+ "_note": "Seed data. scripts/build.py refreshes it from the GitHub API on every run.",
  "user": {
   "name": "Mohit Kumawat",
   "followers": 12,
   "public_repos": 44,
   "created_at": "2025-04-03T12:30:00Z",
-  "location": "Srinagar, Jammu and Kashmir"
+  "location": "Srinagar, J&K"
  },
  "stars_total": 6,
+ "languages": [
+  [
+   "TypeScript",
+   52.21
+  ],
+  [
+   "Jupyter Notebook",
+   17.75
+  ],
+  [
+   "Python",
+   14.86
+  ],
+  [
+   "JavaScript",
+   10.44
+  ],
+  [
+   "C++",
+   2.62
+  ],
+  [
+   "HTML",
+   2.11
+  ]
+ ],
+ "contributions_year": null,
  "repos": [
   {
    "name": "Mohitkumar2217",
-   "desc": "Computer science student at NIT Srinagar building backend systems, developer tools and AI products. I like understanding things from the ground up: package managers, Redis clients, rate limiters, auth systems.",
+   "desc": "",
    "lang": "Python",
    "color": "#3572A5",
    "stars": 0,
    "fork": false,
-   "pushed": "2026-12-20T12:39:19Z"
+   "pushed": "2026-12-20T12:20:53Z"
   },
   {
    "name": "CouldShary",
    "desc": "A full-stack file sharing platform with drag-and-drop uploads, chunked/resumable large file support, folder organization, and public/private share links with password protection and expiration.",
    "lang": "TypeScript",
-   "color": "#3178C6",
-   "stars": 1,
+   "color": "#3178c6",
+   "stars": 0,
    "fork": false,
    "pushed": "2026-12-17T18:03:56Z"
   },
   {
    "name": "Yonghee",
-   "desc": "yonghee installs, resolves, caches, updates, and manages Node.js packages against the public npm registry, implementing its own dependency-resolution, caching, and installation logic rather than wrapping an existing tool.",
+   "desc": "yonghee installs, resolves, caches, updates, and manages Node.js packages against the public npm registry, implementing its own dependency-resolution, caching, and installation logic rather than wr…",
    "lang": "TypeScript",
-   "color": "#3178C6",
+   "color": "#3178c6",
    "stars": 0,
    "fork": false,
    "pushed": "2026-12-17T18:02:40Z"
   },
   {
    "name": "inquira",
-   "desc": "A production-grade, conversational form-building platform inspired by Typeform, featuring a workspace dashboard, three-pane drag-and-drop multi-page builder, live desktop/mobile preview, animated one-question-at-a-time public respondent flow, and visual drop-off analytics.",
+   "desc": "A production-grade, conversational form-building platform inspired by Typeform, featuring a workspace dashboard, three-pane drag-and-drop multi-page builder, live desktop/mobile preview, animated o…",
    "lang": "TypeScript",
-   "color": "#3178C6",
+   "color": "#3178c6",
    "stars": 0,
    "fork": false,
    "pushed": "2026-11-12T10:09:47Z"
@@ -57,7 +85,7 @@
    "name": "DSAStriver",
    "desc": "",
    "lang": "C++",
-   "color": "#F34B7D",
+   "color": "#f34b7d",
    "stars": 0,
    "fork": false,
    "pushed": "2026-10-04T19:54:08Z"
@@ -66,14 +94,14 @@
    "name": "bhoomidarpan",
    "desc": "",
    "lang": "TypeScript",
-   "color": "#3178C6",
+   "color": "#3178c6",
    "stars": 0,
    "fork": true,
    "pushed": "2026-09-29T20:04:57Z"
   },
   {
    "name": "sudhar-ai",
-   "desc": "सुधार — \"correction / improvement.\" An autonomous revenue-recovery engine for B2B SaaS: it detects failed payments, figures out why they failed, decides the right recovery action, executes it, and answers plain-English questions through a \"CFO Copilot.\"",
+   "desc": "सुधार — \"correction / improvement.\" An autonomous revenue-recovery engine for B2B SaaS: it detects failed payments, figures out why they failed, decides the right recovery action, executes it, and …",
    "lang": "Python",
    "color": "#3572A5",
    "stars": 0,
@@ -82,7 +110,7 @@
   },
   {
    "name": "End-to-end-LSTM-RNN-Project-Next-word-Guess",
-   "desc": "An end-to-end Natural Language Processing (NLP) deep learning application that predicts the subsequent word for a given input sequence using a multi-layer Long Short-Term Memory (LSTM) Recurrent Neural Network.",
+   "desc": "An end-to-end Natural Language Processing (NLP) deep learning application that predicts the subsequent word for a given input sequence using a multi-layer Long Short-Term Memory (LSTM) Recurrent Ne…",
    "lang": "Jupyter Notebook",
    "color": "#DA5B0B",
    "stars": 0,
@@ -91,10 +119,10 @@
   },
   {
    "name": "End-to-end-RNN-Project",
-   "desc": "An end-to-end Natural Language Processing (NLP) web application that classifies IMDb movie reviews as Positive or Negative using a pre-trained Recurrent Neural Network (Simple RNN) built with TensorFlow/Keras and deployed via Streamlit.",
+   "desc": "An end-to-end Natural Language Processing (NLP) web application that classifies IMDb movie reviews as Positive or Negative using a pre-trained Recurrent Neural Network (Simple RNN) built with Tenso…",
    "lang": "Jupyter Notebook",
    "color": "#DA5B0B",
-   "stars": 1,
+   "stars": 0,
    "fork": false,
    "pushed": "2026-08-19T21:46:11Z"
   },
@@ -103,13 +131,13 @@
    "desc": "An end-to-end Machine Learning and Deep Learning web application designed to predict the likelihood of bank customer churn.",
    "lang": "Jupyter Notebook",
    "color": "#DA5B0B",
-   "stars": 1,
+   "stars": 0,
    "fork": false,
    "pushed": "2026-08-18T21:31:28Z"
   },
   {
    "name": "GenAi-prerequiste-Python",
-   "desc": "A comprehensive, hands-on repository covering all essential Python programming, data manipulation, and mathematical concepts required to master Generative AI, Large Language Models (LLMs), and Modern Deep Learning.",
+   "desc": "A comprehensive, hands-on repository covering all essential Python programming, data manipulation, and mathematical concepts required to master Generative AI, Large Language Models (LLMs), and Mode…",
    "lang": "Jupyter Notebook",
    "color": "#DA5B0B",
    "stars": 0,
@@ -120,14 +148,14 @@
    "name": "URL-Shortener",
    "desc": "A sleek and minimal URL shortening service built with Node.js, Express, MongoDB, and vanilla JavaScript. Shorten long URLs into compact, shareable links with ease.",
    "lang": "EJS",
-   "color": "#A91E50",
+   "color": "#a91e50",
    "stars": 0,
    "fork": false,
    "pushed": "2026-08-13T16:54:30Z"
   },
   {
    "name": "Render-Fastapi--project-blogsite",
-   "desc": "A RESTful Blog API built with FastAPI, SQLAlchemy, and JWT Authentication. This project demonstrates secure CRUD operations for blog posts, pagination, search functionality, and token-based authentication.",
+   "desc": "A RESTful Blog API built with FastAPI, SQLAlchemy, and JWT Authentication. This project demonstrates secure CRUD operations for blog posts, pagination, search functionality, and token-based authent…",
    "lang": "Python",
    "color": "#3572A5",
    "stars": 0,
@@ -136,34 +164,34 @@
   },
   {
    "name": "n8n-clone",
-   "desc": "n8n Clone is a full-stack visual workflow builder inspired by the node-based workflow experience n8n.  An interactive canvas lets you create, position, and connect workflow nodes into a pipeline. The backend then receives that graph and performs structural analysis",
+   "desc": "n8n Clone is a full-stack visual workflow builder inspired by the node-based workflow experience n8n. An interactive canvas lets you create, position, and connect workflow nodes into a pipeline. Th…",
    "lang": "JavaScript",
-   "color": "#F1E05A",
-   "stars": 1,
+   "color": "#f1e05a",
+   "stars": 0,
    "fork": false,
    "pushed": "2026-08-10T21:47:19Z"
   },
   {
    "name": "Fasty-Cli",
-   "desc": "Fasty-CLI is a Redis command-line client written from the ground up in C++ — no hiredis, no wrapper libraries. It speaks directly to Redis over a raw TCP socket and implements the RESP (REdis Serialization Protocol) by hand.",
+   "desc": "Fasty-CLI is a Redis command-line client written from the ground up in C++ — no hiredis, no wrapper libraries. It speaks directly to Redis over a raw TCP socket and implements the RESP (REdis Seria…",
    "lang": "C++",
-   "color": "#F34B7D",
-   "stars": 1,
+   "color": "#f34b7d",
+   "stars": 0,
    "fork": false,
    "pushed": "2026-08-10T21:10:35Z"
   },
   {
    "name": "springStudentManageApi",
-   "desc": "A production-style Student Management REST API built with Spring Boot, Spring Data JPA, Hibernate, and MySQL. The application follows a clean layered architecture and demonstrates industry-standard backend development practices, including DTO mapping, exception handling, and RESTful API design.",
+   "desc": "A production-style Student Management REST API built with Spring Boot, Spring Data JPA, Hibernate, and MySQL. The application follows a clean layered architecture and demonstrates industry-standard…",
    "lang": "Java",
-   "color": "#B07219",
+   "color": "#b07219",
    "stars": 0,
    "fork": false,
    "pushed": "2026-07-28T06:10:06Z"
   },
   {
    "name": "FastAPI",
-   "desc": "A modern, high-performance REST API built with FastAPI, designed with a clean and scalable architecture. This project demonstrates best practices for backend development, including request validation, modular routing, database integration, and automatic API documentation using OpenAPI/Swagger. ",
+   "desc": "A modern, high-performance REST API built with FastAPI, designed with a clean and scalable architecture. This project demonstrates best practices for backend development, including request validati…",
    "lang": "Python",
    "color": "#3572A5",
    "stars": 0,
@@ -172,7 +200,7 @@
   },
   {
    "name": "CLI-Monitor",
-   "desc": "A small, dependency-light system resource monitor: watches CPU, memory, and disk usage, alerts to log/Slack/PagerDuty when thresholds are crossed, reports the top resource-consuming processes during an alert, and runs unattended as a systemd service.",
+   "desc": "A small, dependency-light system resource monitor: watches CPU, memory, and disk usage, alerts to log/Slack/PagerDuty when thresholds are crossed, reports the top resource-consuming processes durin…",
    "lang": "Python",
    "color": "#3572A5",
    "stars": 0,
@@ -181,25 +209,25 @@
   },
   {
    "name": "jwt-auth-service",
-   "desc": "A production-ready authentication and authorization system built using Node.js, Express.js, MongoDB, and JWT. It supports secure authentication using HTTP-only Cookies, Role-Based Access Control (RBAC), and protected API routes.",
+   "desc": "A production-ready authentication and authorization system built using Node.js, Express.js, MongoDB, and JWT. It supports secure authentication using HTTP-only Cookies, Role-Based Access Control (R…",
    "lang": "JavaScript",
-   "color": "#F1E05A",
-   "stars": 1,
+   "color": "#f1e05a",
+   "stars": 0,
    "fork": false,
    "pushed": "2026-07-08T05:46:36Z"
   },
   {
    "name": "VodeFrame-17",
-   "desc": "A modern AI-powered Document Processing and Review (DPR) Quality Assessment System designed to automate document evaluation, streamline quality assurance workflows, and provide intelligent insights through machine learning and secure role-based authentication.",
+   "desc": "A modern AI-powered Document Processing and Review (DPR) Quality Assessment System designed to automate document evaluation, streamline quality assurance workflows, and provide intelligent insights…",
    "lang": "TypeScript",
-   "color": "#3178C6",
+   "color": "#3178c6",
    "stars": 0,
    "fork": false,
    "pushed": "2026-07-07T12:44:40Z"
   },
   {
    "name": "JWT-FastAPI",
-   "desc": "A simple and secure authentication API built with FastAPI, SQLAlchemy, and JWT (JSON Web Tokens). This project demonstrates user registration, login, JWT token generation, and protected routes using bearer token authentication.",
+   "desc": "A simple and secure authentication API built with FastAPI, SQLAlchemy, and JWT (JSON Web Tokens). This project demonstrates user registration, login, JWT token generation, and protected routes usin…",
    "lang": "Python",
    "color": "#3572A5",
    "stars": 0,
@@ -210,7 +238,7 @@
    "name": "Rate_Limiter",
    "desc": "A modular and extensible implementation of a Rate Limiter in Java demonstrating multiple rate limiting algorithms using Object-Oriented Design, Strategy Pattern, and Factory Pattern.",
    "lang": "Java",
-   "color": "#B07219",
+   "color": "#b07219",
    "stars": 0,
    "fork": false,
    "pushed": "2026-07-02T18:12:17Z"
@@ -228,7 +256,7 @@
    "name": "voidframe2",
    "desc": ".2nd version of void frame",
    "lang": "TypeScript",
-   "color": "#3178C6",
+   "color": "#3178c6",
    "stars": 0,
    "fork": false,
    "pushed": "2026-05-15T04:49:19Z"
@@ -244,9 +272,9 @@
   },
   {
    "name": "stock-market-dashboard",
-   "desc": "A high-performance, responsive financial dashboard built with React, Tailwind CSS, and Recharts. This project demonstrates real-time data simulation, complex data visualization, and multi-currency support in a modern \"FinTech\" UI.",
+   "desc": "A high-performance, responsive financial dashboard built with React, Tailwind CSS, and Recharts. This project demonstrates real-time data simulation, complex data visualization, and multi-currency …",
    "lang": "JavaScript",
-   "color": "#F1E05A",
+   "color": "#f1e05a",
    "stars": 0,
    "fork": false,
    "pushed": "2026-01-28T11:01:42Z"
@@ -255,7 +283,7 @@
    "name": "movie-hub",
    "desc": "A sleek, responsive movie discovery platform that allows users to explore trending, top-rated, and upcoming movies. Built with a focus on performance, clean UI, and smooth asynchronous data handling.",
    "lang": "TypeScript",
-   "color": "#3178C6",
+   "color": "#3178c6",
    "stars": 0,
    "fork": false,
    "pushed": "2026-01-16T17:12:52Z"
@@ -264,7 +292,7 @@
    "name": "Kanban-Task-Manager",
    "desc": "A high-energy, high-performance Kanban board built with the MERN stack. It features fluid drag-and-drop interactions, glassmorphism UI design, and persistent storage with MongoDB.",
    "lang": "TypeScript",
-   "color": "#3178C6",
+   "color": "#3178c6",
    "stars": 0,
    "fork": false,
    "pushed": "2026-01-10T12:47:20Z"
@@ -273,163 +301,10 @@
    "name": "ai_agent_invoice_managment",
    "desc": "This project demonstrates how to build an autonomous agent that can learn and recall knowledge over time to assist with processing, understanding, and managing invoices in an intelligent workflow.",
    "lang": "TypeScript",
-   "color": "#3178C6",
+   "color": "#3178c6",
    "stars": 0,
    "fork": false,
    "pushed": "2026-01-07T13:17:31Z"
-  },
-  {
-   "name": "mohitkumawat_gitgrade_hackathon_project",
-   "desc": "git grade hackathon project where",
-   "lang": "Python",
-   "color": "#3572A5",
-   "stars": 0,
-   "fork": false,
-   "pushed": "2025-12-15T09:25:41Z"
-  },
-  {
-   "name": "tracebase",
-   "desc": ".",
-   "lang": "JavaScript",
-   "color": "#F1E05A",
-   "stars": 0,
-   "fork": false,
-   "pushed": "2025-11-22T08:45:00Z"
-  },
-  {
-   "name": "voidframe-async",
-   "desc": ".",
-   "lang": "JavaScript",
-   "color": "#F1E05A",
-   "stars": 0,
-   "fork": true,
-   "pushed": "2025-11-17T10:36:11Z"
-  },
-  {
-   "name": "FAKE-News-12",
-   "desc": "",
-   "lang": "Jupyter Notebook",
-   "color": "#DA5B0B",
-   "stars": 0,
-   "fork": false,
-   "pushed": "2025-11-06T11:46:22Z"
-  },
-  {
-   "name": "WasteTrace-pro",
-   "desc": "",
-   "lang": "JavaScript",
-   "color": "#F1E05A",
-   "stars": 0,
-   "fork": false,
-   "pushed": "2025-11-05T10:48:48Z"
-  },
-  {
-   "name": "iCoderblog",
-   "desc": "a modern and responsive blogging website for developers, tech enthusiasts, and curious learners.",
-   "lang": "HTML",
-   "color": "#E34C26",
-   "stars": 0,
-   "fork": false,
-   "pushed": "2025-10-27T08:51:11Z"
-  },
-  {
-   "name": "Algo",
-   "desc": "",
-   "lang": "Python",
-   "color": "#3572A5",
-   "stars": 0,
-   "fork": false,
-   "pushed": "2025-10-21T14:08:15Z"
-  },
-  {
-   "name": "weather-assignment-project",
-   "desc": "weather app creating using API",
-   "lang": "JavaScript",
-   "color": "#F1E05A",
-   "stars": 0,
-   "fork": false,
-   "pushed": "2025-10-08T11:35:21Z"
-  },
-  {
-   "name": "Cartoon_Image",
-   "desc": "This is a simple python project to convert images into cartoon form",
-   "lang": "Python",
-   "color": "#3572A5",
-   "stars": 0,
-   "fork": false,
-   "pushed": "2025-09-28T06:49:55Z"
-  },
-  {
-   "name": "Currency-convert",
-   "desc": "",
-   "lang": "JavaScript",
-   "color": "#F1E05A",
-   "stars": 0,
-   "fork": false,
-   "pushed": "2025-08-07T16:38:59Z"
-  },
-  {
-   "name": "File_Organizer",
-   "desc": "",
-   "lang": "Java",
-   "color": "#B07219",
-   "stars": 0,
-   "fork": false,
-   "pushed": "2025-08-04T15:52:42Z"
-  },
-  {
-   "name": "ScrambleWordCPP",
-   "desc": "",
-   "lang": "C++",
-   "color": "#F34B7D",
-   "stars": 0,
-   "fork": false,
-   "pushed": "2025-08-04T15:51:47Z"
-  },
-  {
-   "name": "game-tic-tac-toe",
-   "desc": "game of tic-tac-toe ",
-   "lang": "JavaScript",
-   "color": "#F1E05A",
-   "stars": 0,
-   "fork": false,
-   "pushed": "2025-07-28T14:06:08Z"
-  },
-  {
-   "name": "Python",
-   "desc": "",
-   "lang": null,
-   "color": "#8B949E",
-   "stars": 0,
-   "fork": true,
-   "pushed": "2024-03-07T10:38:34Z"
   }
- ],
- "languages": [
-  [
-   "TypeScript",
-   49.76
-  ],
-  [
-   "Jupyter Notebook",
-   16.92
-  ],
-  [
-   "Python",
-   14.17
-  ],
-  [
-   "JavaScript",
-   9.95
-  ],
-  [
-   "C++",
-   2.5
-  ],
-  [
-   "HTML",
-   2.01
-  ]
- ],
- "contributions_year": 576
+ ]
 }

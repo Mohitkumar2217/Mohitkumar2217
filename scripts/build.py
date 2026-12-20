@@ -636,29 +636,57 @@ def build_hist3d(data):
         return " ".join(f"{x},{y}" for x, y in p_list)
 
     bars = []
+    dur_total = 2.6  # seconds for the full left-to-right rising wave
     for d in range(days):
         for w in range(weeks):
             lvl = grid[w][d]
             h = heights[lvl]
             top_c, left_c, right_c = palette[lvl]
 
+            # Start & end footprints (z=0 flat vs z=h full height)
+            f0 = iso(w, d, 0)
+            f1 = iso(w + 0.84, d, 0)
+            f2 = iso(w + 0.84, d + 0.84, 0)
+            f3 = iso(w, d + 0.84, 0)
+
             t0 = iso(w, d, h)
             t1 = iso(w + 0.84, d, h)
             t2 = iso(w + 0.84, d + 0.84, h)
             t3 = iso(w, d + 0.84, h)
 
+            b0 = iso(w + 0.84, d, 0)
             b1 = iso(w + 0.84, d + 0.84, 0)
             b2 = iso(w, d + 0.84, 0)
-            b0 = iso(w + 0.84, d, 0)
 
+            # Staggered timing: week 0 rises first, week 52 last
+            t_start = round((w / weeks) * 0.55, 4)
+            t_end = round(min(1.0, t_start + 0.42), 4)
+
+            left_0 = pts([f3, f2, b1, b2])
+            left_1 = pts([t3, t2, b1, b2])
+            right_0 = pts([f2, f1, b0, b1])
+            right_1 = pts([t2, t1, b0, b1])
+            top_0 = pts([f0, f1, f2, f3])
+            top_1 = pts([t0, t1, t2, t3])
+
+            # Static final points are set in `points="..."` as a no-SMIL fallback
             bars.append(
                 f'<g>'
-                f'<polygon points="{pts([t3, t2, b1, b2])}" fill="{left_c}"/>'
-                f'<polygon points="{pts([t2, t1, b0, b1])}" fill="{right_c}"/>'
-                f'<polygon points="{pts([t0, t1, t2, t3])}" fill="{top_c}"/>'
+                f'<polygon points="{left_1}" fill="{left_c}">'
+                f'<animate attributeName="points" values="{left_0};{left_0};{left_1};{left_1}" '
+                f'keyTimes="0;{t_start};{t_end};1" dur="{dur_total}s" fill="freeze"/>'
+                f'</polygon>'
+                f'<polygon points="{right_1}" fill="{right_c}">'
+                f'<animate attributeName="points" values="{right_0};{right_0};{right_1};{right_1}" '
+                f'keyTimes="0;{t_start};{t_end};1" dur="{dur_total}s" fill="freeze"/>'
+                f'</polygon>'
+                f'<polygon points="{top_1}" fill="{top_c}">'
+                f'<animate attributeName="points" values="{top_0};{top_0};{top_1};{top_1}" '
+                f'keyTimes="0;{t_start};{t_end};1" dur="{dur_total}s" fill="freeze"/>'
+                f'</polygon>'
                 f'</g>'
             )
-
+            
     months = [
         (0, "Dec"), (4, "Jan"), (8, "Feb"), (13, "Mar"), (17, "Apr"), (22, "May"),
         (26, "Jun"), (30, "Jul"), (35, "Aug"), (39, "Sep"), (44, "Oct"), (48, "Nov"), (52, "Dec"),

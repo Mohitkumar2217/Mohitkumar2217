@@ -1,0 +1,55 @@
+
+name: Build profile
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build.py"
+      - "assets/profile.*"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */12 * * *"   # twice a day
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install pillow
+
+      - name: Generate assets and README block
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/build.py
+
+      - name: Verify
+        run: |
+          set -euo pipefail
+          for f in assets/hero.svg assets/stack.svg assets/stats.svg; do
+            test -f "$f" || { echo "::error::$f missing"; exit 1; }
+            [ "$(stat -c%s "$f")" -lt 512000 ] || { echo "::error::$f over 500 KB"; exit 1; }
+          done
+
+      - name: Commit if changed
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets README.md data/cache.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "chore: refresh profile assets"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

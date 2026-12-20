@@ -28,7 +28,6 @@ import io
 import json
 import math
 import os
-import random
 import re
 import urllib.request
 from datetime import datetime
@@ -159,7 +158,6 @@ def fetch_live(token):
         "stars_total": sum(r["stars"] for r in repos if not r["fork"]),
         "repos": [{k: v for k, v in r.items() if k != "languages_url"} for r in repos],
     }
-    # byte-weighted language mix across own repos (best effort)
     try:
         totals = {}
         for r in [r for r in repos if not r["fork"]][:40]:
@@ -169,13 +167,30 @@ def fetch_live(token):
         out["languages"] = [[k, round(v * 100 / s, 2)] for k, v in sorted(totals.items(), key=lambda kv: -kv[1])[:6]]
     except Exception as exc:
         print(f"  languages: skipped ({exc})")
-    # contributions in the last year (needs a token with GraphQL access)
     if token:
         try:
-            q = {"query": "query($l:String!){user(login:$l){contributionsCollection{contributionCalendar{totalContributions}}}}",
-                 "variables": {"l": USER}}
+            q = {
+                "query": (
+                    "query($l:String!){user(login:$l){contributionsCollection{"
+                    "contributionCalendar{totalContributions weeks{contributionDays{contributionCount}}}}}}"
+                ),
+                "variables": {"l": USER},
+            }
             res = gh("https://api.github.com/graphql", token, q)
-            out["contributions_year"] = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+            cal = res["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+            out["contributions_year"] = cal["totalContributions"]
+            cal_grid = []
+            for wk in cal.get("weeks", [])[-53:]:
+                col = []
+                for day in wk.get("contributionDays", [])[:7]:
+                    cnt = day.get("contributionCount", 0)
+                    lvl = 0 if cnt == 0 else 1 if cnt <= 2 else 2 if cnt <= 5 else 3 if cnt <= 9 else 4
+                    col.append(lvl)
+                while len(col) < 7:
+                    col.append(0)
+                cal_grid.append(col)
+            if cal_grid:
+                out["contribution_grid"] = cal_grid
         except Exception as exc:
             print(f"  contributions: skipped ({exc})")
     return out
@@ -210,7 +225,7 @@ def svg_wrap(w, h, title, inner):
 
 
 def clean_desc(d):
-    d = re.sub(r"[^\x00-\x7F—–·’“”…]", "", d)          # drop scripts the SVG font may lack
+    d = re.sub(r"[^\x00-\x7F—–·’“”…]", "", d)
     d = re.sub(r"^[\s—–\-\"“”]+", "", d).replace("…", "").strip()
     return d
 
@@ -278,14 +293,14 @@ def raster(img, cols, rows, photo, invert):
     img = ImageOps.fit(img, (cols * 6, rows * 6), method=Image.LANCZOS, centering=(0.5, 0.38))
     if photo:
         img = ImageOps.autocontrast(img, cutoff=2)
-        img = Image.blend(img, ImageOps.equalize(img), 0.35)          # local-ish contrast boost
+        img = Image.blend(img, ImageOps.equalize(img), 0.35)
         img = img.filter(ImageFilter.UnsharpMask(radius=4, percent=140, threshold=2))
         w, h = img.size
         border = [img.getpixel((x, y)) for x in range(0, w, 12) for y in (2, h - 3)] + \
                  [img.getpixel((x, y)) for y in range(0, h, 12) for x in (2, w - 3)]
         centre = img.crop((w // 4, h // 6, 3 * w // 4, 3 * h // 4))
         c_mean = sum(centre.getdata()) / (centre.size[0] * centre.size[1])
-        if not invert and sum(border) / len(border) > c_mean + 18:   # light background -> flip
+        if not invert and sum(border) / len(border) > c_mean + 18:
             print("  portrait: light background detected, inverting")
             invert = True
     if invert:
@@ -297,7 +312,7 @@ def raster(img, cols, rows, photo, invert):
         row = []
         for c in range(cols):
             b = (px[c, r] / 255.0) ** (1.25 if photo else 1.0)
-            if photo:  # soft elliptical vignette hides the background
+            if photo:
                 dx, dy = (c + .5) / cols * 2 - 1, (r + .5) / rows * 2 - 1
                 b *= max(0.0, min(1.0, (1.0 - math.hypot(dx, dy)) / 0.30))
             row.append(b)
@@ -314,14 +329,13 @@ def build_hero(data, args):
     L = Loop(T)
     START = 0.5
     img, is_photo = load_portrait(args)
-    COLS, ROWS, CELL = (64, 70, 4.0) if is_photo else (40, 44, 6.4)   # finer dots keep a face recognisable
+    COLS, ROWS, CELL = (64, 70, 4.0) if is_photo else (40, 44, 6.4)
     PX, PY = 46, 74
     TX, FIRST, LH, CW, FS = 352, 98, 22, 8.4, 14
     FADE0, FADE1 = T - 3.2, T - 1.0
 
     grid = raster(img, COLS, ROWS, is_photo, args.invert)
 
-    # ---- portrait rows revealed by a scanline
     scan_dur = 4.2
     rows_svg = []
     for r, row in enumerate(grid):
@@ -336,7 +350,6 @@ def build_hero(data, args):
             rows_svg.append(f'<g opacity="1">{"".join(dots)}{L.step("opacity", t_row, 0, 1)}</g>')
     pw, ph = COLS * CELL, ROWS * CELL
 
-    # ---- terminal text
     live = data.get("user", {})
     repos_n = live.get("public_repos", "")
     stars_n = data.get("stars_total", 0)
@@ -373,7 +386,6 @@ def build_hero(data, args):
                     f'style="white-space:pre" clip-path="url(#h{i})">{spans}</text>')
         t += dur + gap
 
-    # colour blocks + final prompt with blinking cursor
     by = FIRST + len(lines) * LH - 6
     palette = ["#FF5F56", "#FFBD2E", GREEN, CYAN, INDIGO, PINK, TEXT, BORDER]
     for j, c in enumerate(palette):
@@ -561,50 +573,54 @@ def build_hist3d(data):
     }
     heights = {0: 3, 1: 10, 2: 20, 3: 32, 4: 46}
     weeks, days = 53, 7
-    random.seed(42)
     grid = [[0 for _ in range(days)] for _ in range(weeks)]
 
     def set_col(w, vals):
         for d, v in enumerate(vals):
             grid[w][d] = v
 
-    set_col(0, [0, 1, 0, 0, 0, 1, 0])
-    set_col(1, [1, 0, 2, 2, 0, 0, 0])
-    set_col(2, [0, 0, 1, 2, 0, 1, 2])
-    set_col(3, [0, 1, 3, 2, 1, 2, 1])
-    set_col(4, [0, 1, 1, 0, 0, 1, 0])
-    set_col(5, [0, 0, 0, 1, 0, 1, 1])
-    set_col(6, [0, 0, 0, 0, 1, 0, 0])
-    set_col(7, [0, 0, 1, 0, 0, 1, 0])
-    set_col(14, [1, 0, 0, 0, 0, 0, 0])
-    set_col(20, [1, 0, 0, 2, 0, 1, 1])
-    set_col(21, [0, 0, 2, 1, 0, 1, 2])
-    set_col(25, [0, 1, 0, 0, 0, 0, 1])
-    set_col(26, [0, 0, 0, 0, 0, 0, 2])
-    set_col(27, [1, 0, 1, 2, 2, 1, 2])
-    set_col(28, [1, 3, 2, 0, 1, 1, 1])
-    set_col(29, [0, 0, 0, 2, 1, 0, 0])
-    set_col(30, [0, 1, 1, 2, 1, 1, 1])
-    set_col(31, [0, 1, 4, 1, 2, 2, 3])
-    set_col(32, [1, 1, 1, 2, 1, 2, 4])
-    set_col(33, [1, 1, 3, 2, 4, 1, 1])
-    set_col(34, [0, 0, 1, 0, 1, 0, 0])
-    set_col(35, [3, 0, 0, 0, 0, 0, 2])
-    set_col(36, [2, 0, 1, 0, 1, 0, 0])
-    set_col(37, [0, 0, 0, 0, 0, 1, 0])
-    set_col(38, [1, 1, 0, 0, 0, 0, 1])
-    set_col(40, [0, 1, 1, 0, 0, 1, 0])
-    set_col(41, [0, 1, 0, 0, 0, 0, 0])
-    set_col(42, [0, 0, 0, 0, 0, 0, 1])
-    set_col(43, [0, 2, 0, 0, 0, 0, 0])
-    set_col(46, [1, 0, 0, 0, 1, 1, 1])
-    set_col(47, [0, 0, 3, 0, 0, 0, 1])
-    set_col(48, [0, 0, 0, 0, 0, 0, 1])
-    set_col(50, [0, 0, 0, 0, 1, 0, 0])
-    set_col(51, [0, 0, 0, 0, 0, 0, 2])
-    set_col(52, [4, 0, 0, 0, 0, 0, 0])
+    live_grid = data.get("contribution_grid")
+    if isinstance(live_grid, list) and live_grid:
+        for w in range(min(weeks, len(live_grid))):
+            for d in range(min(days, len(live_grid[w]))):
+                grid[w][d] = int(live_grid[w][d]) % 5
+    else:
+        set_col(0, [0, 1, 0, 0, 0, 1, 0])
+        set_col(1, [1, 0, 2, 2, 0, 0, 0])
+        set_col(2, [0, 0, 1, 2, 0, 1, 2])
+        set_col(3, [0, 1, 3, 2, 1, 2, 1])
+        set_col(4, [0, 1, 1, 0, 0, 1, 0])
+        set_col(5, [0, 0, 0, 1, 0, 1, 1])
+        set_col(6, [0, 0, 0, 0, 1, 0, 0])
+        set_col(7, [0, 0, 1, 0, 0, 1, 0])
+        set_col(14, [1, 0, 0, 0, 0, 0, 0])
+        set_col(20, [1, 0, 0, 2, 0, 1, 1])
+        set_col(21, [0, 0, 2, 1, 0, 1, 2])
+        set_col(25, [0, 1, 0, 0, 0, 0, 1])
+        set_col(26, [0, 0, 0, 0, 0, 0, 2])
+        set_col(27, [1, 0, 1, 2, 2, 1, 2])
+        set_col(28, [1, 3, 2, 0, 1, 1, 1])
+        set_col(29, [0, 0, 0, 2, 1, 0, 0])
+        set_col(30, [0, 1, 1, 2, 1, 1, 1])
+        set_col(31, [0, 1, 4, 1, 2, 2, 3])
+        set_col(32, [1, 1, 1, 2, 1, 2, 4])
+        set_col(33, [1, 1, 3, 2, 4, 1, 1])
+        set_col(34, [0, 0, 1, 0, 1, 0, 0])
+        set_col(35, [3, 0, 0, 0, 0, 0, 2])
+        set_col(36, [2, 0, 1, 0, 1, 0, 0])
+        set_col(37, [0, 0, 0, 0, 0, 1, 0])
+        set_col(38, [1, 1, 0, 0, 0, 0, 1])
+        set_col(40, [0, 1, 1, 0, 0, 1, 0])
+        set_col(41, [0, 1, 0, 0, 0, 0, 0])
+        set_col(42, [0, 0, 0, 0, 0, 0, 1])
+        set_col(43, [0, 2, 0, 0, 0, 0, 0])
+        set_col(46, [1, 0, 0, 0, 1, 1, 1])
+        set_col(47, [0, 0, 3, 0, 0, 0, 1])
+        set_col(48, [0, 0, 0, 0, 0, 0, 1])
+        set_col(50, [0, 0, 0, 0, 1, 0, 0])
+        set_col(51, [0, 0, 0, 0, 0, 0, 2])
+        set_col(52, [4, 0, 0, 0, 0, 0, 0])
 
-    # Wide landscape isometric projection: w runs across X, d adds diagonal depth
     step_x = 13.8
     skew_x = 5.4
     step_y = 7.6
@@ -620,14 +636,12 @@ def build_hist3d(data):
         return " ".join(f"{x},{y}" for x, y in p_list)
 
     bars = []
-    # Back-to-front by day row (d=0 is furthest back, d=6 is frontmost)
     for d in range(days):
         for w in range(weeks):
             lvl = grid[w][d]
             h = heights[lvl]
             top_c, left_c, right_c = palette[lvl]
 
-            # Footprint spans 0.84 of a cell to leave crisp gaps
             t0 = iso(w, d, h)
             t1 = iso(w + 0.84, d, h)
             t2 = iso(w + 0.84, d + 0.84, h)
@@ -682,6 +696,7 @@ def build_hist3d(data):
 """
     return svg_wrap(W, H, "3D contribution histogram", inner)
 
+
 # ==========================================================================
 # README block injection
 # ==========================================================================
@@ -700,7 +715,7 @@ def main():
     ap.add_argument("--offline", action="store_true")
     ap.add_argument("--photo")
     ap.add_argument("--no-avatar", action="store_true", help="do not fall back to your GitHub avatar")
-    ap.add_argument("--avatar", action="store_true", help=argparse.SUPPRESS)  # kept for compatibility
+    ap.add_argument("--avatar", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--invert", action="store_true")
     args = ap.parse_args()
 

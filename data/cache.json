@@ -3,7 +3,7 @@
  "user": {
   "name": "Mohit Kumawat",
   "followers": 12,
-  "public_repos": 44,
+  "public_repos": 46,
   "created_at": "2025-04-03T12:30:00Z",
   "location": "Srinagar, Jammu and Kashmir"
  },
@@ -11,31 +11,58 @@
  "languages": [
   [
    "TypeScript",
-   49.09
+   42.26
   ],
   [
    "Jupyter Notebook",
-   16.69
+   28.31
   ],
   [
    "Python",
-   15.33
+   13.32
   ],
   [
    "JavaScript",
-   9.82
+   8.37
   ],
   [
    "C++",
-   2.47
+   2.12
   ],
   [
    "HTML",
-   1.99
+   1.68
   ]
  ],
- "contributions_year": 580,
+ "contributions_year": 586,
  "repos": [
+  {
+   "name": "Yonghee",
+   "desc": "yonghee installs, resolves, caches, updates, and manages Node.js packages against the public npm registry, implementing its own dependency-resolution, caching, and installation logic rather than wrapping an existing tool.",
+   "lang": "TypeScript",
+   "color": "#3178C6",
+   "stars": 0,
+   "fork": false,
+   "pushed": "2026-12-21T12:33:39Z"
+  },
+  {
+   "name": "LanggraphAgents",
+   "desc": "Hands-on notebooks and examples for building stateful AI agents and multi-agent architectures using LangGraph, LangChain, Groq (openai/gpt-oss-120b), Tavily Search, and LangSmith.",
+   "lang": "Jupyter Notebook",
+   "color": "#DA5B0B",
+   "stars": 0,
+   "fork": false,
+   "pushed": "2026-12-21T12:32:14Z"
+  },
+  {
+   "name": "LangchainMCP",
+   "desc": "A hands-on project demonstrating how to connect a LangChain agent (powered by Groq) to multiple Model Context Protocol (MCP) servers simultaneously using langchain-mcp-adapters.",
+   "lang": "Python",
+   "color": "#3572A5",
+   "stars": 0,
+   "fork": false,
+   "pushed": "2026-12-21T06:22:45Z"
+  },
   {
    "name": "Mohitkumar2217",
    "desc": "Computer science student at NIT Srinagar building backend systems, developer tools and AI products. I like understanding things from the ground up: package managers, Redis clients, rate limiters, auth systems.",
@@ -43,7 +70,7 @@
    "color": "#3572A5",
    "stars": 0,
    "fork": false,
-   "pushed": "2026-12-20T13:03:53Z"
+   "pushed": "2026-12-21T03:44:19Z"
   },
   {
    "name": "CouldShary",
@@ -53,15 +80,6 @@
    "stars": 1,
    "fork": false,
    "pushed": "2026-12-17T18:03:56Z"
-  },
-  {
-   "name": "Yonghee",
-   "desc": "yonghee installs, resolves, caches, updates, and manages Node.js packages against the public npm registry, implementing its own dependency-resolution, caching, and installation logic rather than wrapping an existing tool.",
-   "lang": "TypeScript",
-   "color": "#3178C6",
-   "stars": 0,
-   "fork": false,
-   "pushed": "2026-12-17T18:02:40Z"
   },
   {
    "name": "inquira",
@@ -83,7 +101,7 @@
   },
   {
    "name": "DSAStriver",
-   "desc": "",
+   "desc": "A C++-based data structures and algorithms practice repository focused on interview preparation, problem-solving, and implementation patterns.",
    "lang": "C++",
    "color": "#F34B7D",
    "stars": 0,
@@ -904,7 +922,7 @@
   ],
   [
    4,
-   0,
+   3,
    0,
    0,
    0,
